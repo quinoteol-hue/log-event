@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Log Events</title>
+<meta name="claude:search" content="Log Events is a mobile event logger: a three-column grid of large colour-coded buttons for milestones, actions and things given, with a most recent events list underneath. Entries are timestamped in one tap or through custom forms, can be backdated and corrected, and export to a Word report or a WhatsApp text summary. It looks like a high-contrast clinical tally app with icons and labels, and a setup screen for editing buttons and form fields.">
+<meta name="theme-color" content="#0f1216">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDIzMmMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjBkMTAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTZlOWVlIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzcCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2I4MGQyNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4MjgzZiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+CjxyZWN0IHg9IjE0NiIgeT0iMTI0IiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjI5MiIgcng9IjI2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMTM2IiB5PSIxMTAiIHdpZHRoPSIyNTAiIGhlaWdodD0iMjkyIiByeD0iMjYiIGZpbGw9InVybCgjcGcpIi8+CjxwYXRoIGQ9Ik0xNjIgMTEwaDM0djI5MmgtMzRhMjYgMjYgMCAwIDEtMjYtMjZWMTM2YTI2IDI2IDAgMCAxIDI2LTI2eiIgZmlsbD0idXJsKCNzcCkiLz4KPGcgZmlsbD0iIzBiMGQxMCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSIxNjYiIGN5PSIxNjAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSIyMjAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSIyOTAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSIzNTAiIHI9IjciLz48L2c+CjxnIHN0cm9rZT0iI2M5Y2VkNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMjQgMTYwaDEzMk0yMjQgMzUyaDEzMk0yMjQgMzc4aDkwIi8+PC9nPgo8cGF0aCBkPSJNMjE0IDI2MGgzNGwxMi0xNiAxMiAxNmgxMGwxNC04NiAyMiAxNTIgMTYtOTAgMTAgMjhoMThsMTItMTQgMTIgMTRoMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4MjgzZiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, used one-handed in a moving vehicle: calm, loud only where it matters
+   IDEA a dispatch tally panel: big labelled keys grouped by kind, a running timeline beneath
+   PICTURE the key grid itself, with the live clock and the newest entries under the thumb
+   COLOUR white / graphite ground, black / white ink; slate for events, green for actions, red for given
+   TYPE Atkinson Hyperlegible Next for everything, its Mono for times
+   LAYOUT one column on a phone: session bar, grid in three columns, recent list, tab bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f5,#0b0d10);--sf:light-dark(#ffffff,#171a1f);--sf2:light-dark(#e7e9ed,#22262d);--ink:light-dark(#0b0d10,#f5f6f8);--mut:light-dark(#4a525e,#a9b1bd);--line:light-dark(#c9ced6,#343a44);--focus:light-dark(#1f5fd1,#7fb0ff);--warn:light-dark(#8a4b00,#ffcf7a);--warnbg:light-dark(#fff3dc,#2b2110)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.c-grey{--c:light-dark(#3a4350,#c3ccd8);--ct:light-dark(#eceef2,#1d2229)}
+.c-green{--c:light-dark(#08743a,#4ade88);--ct:light-dark(#e3f5ea,#0f2619)}
+.c-red{--c:light-dark(#c01028,#ff6b78);--ct:light-dark(#fde7ea,#2e1216)}
+.c-blue{--c:light-dark(#1d56c4,#79a8ff);--ct:light-dark(#e5edfd,#131d33)}
+.c-amber{--c:light-dark(#9a4f00,#ffb547);--ct:light-dark(#fdf0de,#2a1d0a)}
+.c-purple{--c:light-dark(#6a37c2,#bda2ff);--ct:light-dark(#efe8fc,#1f1830)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mono,.t{font-family:"Atkinson Hyperlegible Mono",ui-monospace,"Roboto Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:flex;flex-direction:column;height:100%}
+header.top{background:var(--sf);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:10px;flex:none}
+.sess{flex:1;display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:4px 0;text-align:left}
+.sess b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.sess span{font-size:13px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clock{font-size:26px;font-weight:700;letter-spacing:-.02em}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 24px}
+.view{display:none;max-width:760px;margin:0 auto}.view.on{display:block}
+.cat{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--mut);margin:10px 2px 5px}
+.cat:first-child{margin-top:2px}
+.cat .dot{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:var(--c);color:var(--sf)}
+.cat .dot svg.i{width:12px;height:12px;stroke-width:2.6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.key{position:relative;display:flex;flex-direction:row;align-items:center;gap:clamp(4px,1.2vw,7px);min-height:52px;padding:5px 4px 5px 5px;border-radius:12px;background:var(--sf);border:2px solid color-mix(in srgb,var(--c) 70%,transparent);text-align:left;transition:transform .08s}
+.key:active{transform:scale(.96);background:var(--ct)}
+.key .ic{position:relative;flex:none;width:clamp(20px,5.6vw,26px);height:clamp(20px,5.6vw,26px);border-radius:6px;background:var(--c);color:var(--sf);display:grid;place-items:center}
+.key .ic svg.i{width:62%;height:62%;stroke-width:2.6}
+.key .lb{font-size:clamp(12px,3.45vw,15px);font-weight:800;line-height:1.12;letter-spacing:-.01em;overflow-wrap:break-word;word-break:normal;hyphens:manual}
+.key .md{position:absolute;right:-5px;bottom:-5px;width:13px;height:13px;border-radius:99px;background:var(--sf);border:2px solid var(--c);display:grid;place-items:center;color:var(--c)}
+.key .md svg.i{width:7px;height:7px;stroke-width:4}
+.key.flash{animation:fl .7s ease-out}
+@keyframes fl{0%{background:var(--c);}100%{background:var(--sf)}}
+.free{margin-top:8px;width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;border:2px dashed var(--mut);background:transparent;font-weight:800;font-size:16px}
+.rh{display:flex;align-items:center;justify-content:space-between;margin:12px 4px 4px}
+.rh h2{font-size:18px;margin:0;font-weight:800}
+.link{background:none;border:0;color:var(--focus);font-weight:700;padding:10px 4px;min-height:44px}
+.list{background:var(--sf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:11px 12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}
+.row:last-child{border-bottom:0}
+.row .t{font-size:17px;font-weight:700}
+.row .ic{width:26px;height:26px;border-radius:7px;background:var(--c);color:var(--sf);display:grid;place-items:center}
+.row .ic svg.i{width:16px;height:16px;stroke-width:2.5}
+.row .nm{font-weight:700}
+.row .dt{display:block;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tag{font-size:12px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:2px 6px}
+.row.void .nm,.row.void .t{text-decoration:line-through;opacity:.6}
+.empty{padding:22px 16px;color:var(--mut);text-align:center}
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:13px;font-weight:700;color:var(--mut);min-height:58px}
+nav.tabs button[aria-current=page]{color:var(--ink)}
+nav.tabs button[aria-current=page] svg.i{background:var(--sf2);border-radius:99px;width:52px;padding:2px 15px;box-sizing:content-box;margin:0 -15px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-weight:600;transform:translateY(160%);transition:transform .2s,visibility .2s;z-index:30;visibility:hidden;pointer-events:none}
+.toast.on{transform:none;visibility:visible;pointer-events:auto}
+.toast span{flex:1}
+.toast #timeBtn{background:transparent;color:var(--bg);border:2px solid currentColor}
+.toast button{min-width:0;background:var(--bg);color:var(--ink);border:0;border-radius:10px;font-weight:800;min-height:48px;padding:0 18px}
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--sf);width:100%;max-width:620px;max-height:92%;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sh{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.sh .ic{width:40px;height:40px;border-radius:11px;background:var(--c);color:var(--sf);display:grid;place-items:center}
+.sh h3{margin:0;font-size:21px;font-weight:800;flex:1;line-height:1.15}
+.sh small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.sb{overflow-y:auto;padding:14px 16px;flex:1}
+.sf{display:flex;gap:10px;padding:12px 16px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--sf);font-weight:800;padding:0 16px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1}
+.btn.go{background:var(--c);border-color:var(--c);color:var(--sf);flex:1}
+.btn.dang{color:light-dark(#b00020,#ff8a95);border-color:currentColor}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.x{background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--mut)}
+.f{margin-bottom:14px}
+.f>label,.lab{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+.req{color:light-dark(#b00020,#ff8a95)}
+input[type=text],input[type=number],input[type=tel],input[type=datetime-local],select,textarea{width:100%;min-height:50px;font-size:17px;border:2px solid var(--line);border-radius:11px;background:var(--bg);padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--focus);outline:none}
+.unit{display:flex;align-items:center;gap:8px}.unit span{font-weight:700;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600}
+.chk input{width:24px;height:24px;accent-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:46px;padding:0 14px;border-radius:11px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timebox{background:var(--sf2);border-radius:12px;padding:10px 12px;margin-bottom:16px}
+.timebox .now{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timebox .t{font-size:24px;font-weight:700}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:6px 4px 4px;line-height:1.1}
+.sub{color:var(--mut);margin:0 4px 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.bar .btn{flex:1 1 150px}
+.rep{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+.rep h4{margin:0 0 2px;font-size:20px}
+.rep p{margin:0 0 10px;color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+th{background:var(--sf2)}
+td.d{white-space:pre-wrap}
+td.void{text-decoration:line-through}
+@media(max-width:600px){.rep table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:auto 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 6px}.stack td:nth-child(3){font-weight:800}.stack td:nth-child(4){grid-column:1/-1;color:var(--mut)}}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:6px;align-items:center;padding:6px 8px 6px 10px;border-bottom:1px solid var(--line);min-height:60px}
+.srow:last-child{border-bottom:0}
+.srow .ic{width:30px;height:30px;border-radius:8px;background:var(--c);color:var(--sf);display:grid;place-items:center}
+.srow .ic svg.i{width:18px;height:18px}
+.srow .nm{background:none;border:0;text-align:left;padding:6px 4px;min-height:44px}
+.srow .nm b{display:block}.srow .nm span{font-size:13px;color:var(--mut)}
+.srow.hid .nm,.srow.hid .ic{opacity:.4}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.icons button,.sw button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.icons button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:52px;background:var(--c)}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.fld{border:2px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--sf2);border-radius:99px;padding-left:14px;font-weight:700;min-height:44px}
+.chip button{background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--mut)}
+.chip svg.i{width:18px;height:18px}
+.fld .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fld .acts{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.fld .acts .btn{min-height:44px;padding:0 12px;font-size:14px}
+.fld input,.fld select,.fld textarea{min-height:44px;font-size:16px;background:var(--sf)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:4px 0;margin-bottom:12px}
+.sec{font-size:17px;font-weight:800;margin:20px 4px 8px}
+.wab{flex:1 1 140px;background:#25D366;border-color:#25D366;color:#06250f}
+.emb{flex:1 1 140px;background:light-dark(#1d56c4,#79a8ff);border-color:light-dark(#1d56c4,#79a8ff);color:light-dark(#fff,#0b0d10)}
+.sumd{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.sumd summary{font-weight:700;min-height:32px;cursor:pointer}
+input[type=email]{width:100%;min-height:50px;font-size:17px;border:2px solid var(--line);border-radius:11px;background:var(--bg);padding:10px 12px}
+.wa{white-space:pre-wrap;background:var(--sf2);border-radius:12px;padding:12px;font-size:15px;max-height:40vh;overflow:auto}
+@media(prefers-reduced-motion:reduce){.key.flash{animation:none}.toast{transition:none}.key{transition:none}}
+@media(min-width:620px){.grid{gap:8px}.key{min-height:62px}.key .lb{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDIzMmMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjBkMTAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTZlOWVlIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzcCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2I4MGQyNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4MjgzZiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+CjxyZWN0IHg9IjE0NiIgeT0iMTI0IiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjI5MiIgcng9IjI2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMTM2IiB5PSIxMTAiIHdpZHRoPSIyNTAiIGhlaWdodD0iMjkyIiByeD0iMjYiIGZpbGw9InVybCgjcGcpIi8+CjxwYXRoIGQ9Ik0xNjIgMTEwaDM0djI5MmgtMzRhMjYgMjYgMCAwIDEtMjYtMjZWMTM2YTI2IDI2IDAgMCAxIDI2LTI2eiIgZmlsbD0idXJsKCNzcCkiLz4KPGcgZmlsbD0iIzBiMGQxMCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSIxNjYiIGN5PSIxNjAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSIyMjAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSIyOTAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSIzNTAiIHI9IjciLz48L2c+CjxnIHN0cm9rZT0iI2M5Y2VkNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMjQgMTYwaDEzMk0yMjQgMzUyaDEzMk0yMjQgMzc4aDkwIi8+PC9nPgo8cGF0aCBkPSJNMjE0IDI2MGgzNGwxMi0xNiAxMiAxNmgxMGwxNC04NiAyMiAxNTIgMTYtOTAgMTAgMjhoMThsMTItMTQgMTIgMTRoMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4MjgzZiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==" alt="" width="40" height="40">
+    <button class="sess" id="sessBtn" aria-label="Change session"><b>Log Events</b><span id="sessName">Session</span></button>
+    <div class="clock mono" id="clock" aria-live="off">--:--:--</div>
+  </header>
+  <main id="main">
+    <section class="view on" id="v-log" aria-label="Log">
+      <div id="grid"></div>
+      <button class="free" data-act="free"><svg class="i"><use href="#i-plus"/></svg>Free text note</button>
+      <div class="rh"><h2>Most recent events</h2><button class="link" data-tab="report">Preview and share report</button></div>
+      <p class="note" style="margin:-4px 4px 10px">Each entry is stamped the moment you tap. Tap an entry to correct its time or details; the original time is kept.</p>
+      <div class="list" id="recent"></div>
+    </section>
+    <section class="view" id="v-report" aria-label="Report">
+      <h1 class="h1">Report</h1>
+      <p class="sub">Oldest first, exactly as entered. Removed entries stay visible, struck through.</p>
+      <div class="f"><label for="repSess">Session</label><select id="repSess"></select></div>
+      <div class="bar">
+        <button class="btn pri" data-act="docx" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download Word</button>
+      </div>
+      <p class="note" id="dlNote"></p>
+      <div class="sec" style="margin-top:6px">Send summary</div>
+      <div class="bar" style="margin-top:4px">
+        <a class="btn wab" id="waBtn" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a>
+        <a class="btn emb" id="emBtn" href="#"><svg class="i"><use href="#i-mail"/></svg>Email</a>
+      </div>
+      <p class="note" id="sendTo" style="margin:-6px 4px 8px"></p>
+      <div class="bar" style="margin-top:0"><button class="btn" data-act="copysum">Copy summary text</button></div>
+      <details class="sumd"><summary>Summary text that will be sent</summary><textarea id="sumT" aria-label="Summary text" style="min-height:180px;margin-top:8px"></textarea><p class="note">You can edit it here before tapping WhatsApp or Email. Nothing is sent until you press send in that app.</p></details>
+      <div class="rep" id="rep"></div>
+    </section>
+    <section class="view" id="v-sessions" aria-label="Sessions">
+      <h1 class="h1">Sessions</h1>
+      <p class="sub">Each session keeps its own log. Name it after the shift or job.</p>
+      <div class="bar"><button class="btn pri" data-act="newsess"><svg class="i"><use href="#i-plus"/></svg>Start new session</button></div>
+      <div class="card" id="sessList"></div>
+    </section>
+    <section class="view" id="v-setup" aria-label="Setup">
+      <h1 class="h1">Setup</h1>
+      <p class="sub">Changes apply to new entries only. Entries already logged keep the label, colour and fields they were saved with.</p>
+      <div class="bar"><button class="btn pri" data-act="addbtn"><svg class="i"><use href="#i-plus"/></svg>Add button</button><button class="btn" data-act="resetbtns">Restore defaults</button></div>
+      <div class="card" id="setupList"></div>
+      <div class="sec">Sending summaries</div>
+      <div class="f"><label for="waNum">WhatsApp number (a number starting with 0 is treated as UK, +44)</label><input type="tel" id="waNum" inputmode="tel" placeholder="07700 900123" autocomplete="off"></div>
+      <div class="f"><label for="emNum">Email address</label><input type="email" id="emNum" inputmode="email" placeholder="name@example.com" autocomplete="off"></div>
+      <div class="sec">Data on this phone</div>
+      <p class="note" style="margin:0 4px 10px">Logs are kept only in this browser on this device. Clearing browser data deletes them.</p>
+      <div class="bar"><button class="btn dang" data-act="wipe">Delete all sessions</button></div>
+    </section>
+  </main>
+  <nav class="tabs" aria-label="Screens">
+    <button data-tab="log" aria-current="page"><svg class="i"><use href="#i-grid"/></svg>Log</button>
+    <button data-tab="report"><svg class="i"><use href="#i-doc"/></svg>Report</button>
+    <button data-tab="sessions"><svg class="i"><use href="#i-folder"/></svg>Sessions</button>
+    <button data-tab="setup"><svg class="i"><use href="#i-sliders"/></svg>Setup</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="timeBtn">Time</button><button id="undoBtn">Undo</button></div>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-lift" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6M5 20h14"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"/></symbol>
+<symbol id="i-amb" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 9.5h4.5L22 13v4h-8"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M8 8.5v5M5.5 11h5"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="i-hosp" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7.5v7M8.5 11h7"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M12 8v4.5M12 16h.01"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-done" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.5l3 3 5-6.5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="i-syr" viewBox="0 0 24 24"><path d="M18 2.5l3.5 3.5M16.5 7.5l3-3M19 9.5 8.6 19.9a1.9 1.9 0 0 1-2.7 0l-1.8-1.8a1.9 1.9 0 0 1 0-2.7L14.5 5zM9.5 10l4.5 4.5M4.8 19.2 2.5 21.5"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5l-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM7 10l7 7"/></symbol>
+<symbol id="i-vial" viewBox="0 0 24 24"><path d="M9 3h6M10 3v15a2 2 0 0 0 4 0V3M10 10h4"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.8S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.8 12 2.8z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M7 3h10v10a5 5 0 0 1-10 0zM12 18v4M7 8h10"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM8.5 11h7M8.5 15h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.8A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.7c0 6-8 10.8-8 10.8z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 14H11l-1 7.5L19.5 10H13z"/></symbol>
+<symbol id="i-air" viewBox="0 0 24 24"><path d="M12 3v8M12 11c-2.5 0-6.5 2.5-6.5 8H9c1.8 0 3-1.2 3-3M12 11c2.5 0 6.5 2.5 6.5 8H15c-1.8 0-3-1.2-3-3"/></symbol>
+<symbol id="i-tab" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 12h12"/></symbol>
+<symbol id="i-amp" viewBox="0 0 24 24"><path d="M10 2.5h4M10.5 2.5v3l-1.5 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-12l-1.5-2v-3M9 12h6"/></symbol>
+<symbol id="i-drip" viewBox="0 0 24 24"><path d="M8 2.5h8v8a4 4 0 0 1-8 0zM12 14.5v2.5M10.5 17h3l-.5 2.5h-2zM12 19.5v2"/></symbol>
+<symbol id="i-o2" viewBox="0 0 24 24"><path d="M10 2.5h4M12 2.5v2.5"/><rect x="7.5" y="5" width="9" height="16.5" rx="4.5"/><path d="M7.5 10h9"/></symbol>
+<symbol id="i-neb" viewBox="0 0 24 24"><path d="M6 9.5c0-3.3 2.7-6 6-6s6 2.7 6 6v3c0 3.9-2.7 7-6 8-3.3-1-6-4.1-6-8z"/><path d="M9.5 12h5M12 20.5v1.5"/></symbol>
+<symbol id="i-band" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M10.5 10.5h.01M13.5 13.5h.01M13.5 10.5h.01M10.5 13.5h.01"/></symbol>
+<symbol id="i-tq" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M12 9V4M9.5 4h5"/></symbol>
+<symbol id="i-therm" viewBox="0 0 24 24"><path d="M14 14.8V4.5a2 2 0 0 0-4 0v10.3a4 4 0 1 0 4 0zM12 9v8"/></symbol>
+<symbol id="i-ecg" viewBox="0 0 24 24"><path d="M2.5 12h4l2-4 3 9 2.5-12 2.5 7h5"/></symbol>
+<symbol id="i-defib" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.8A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.7c0 6-8 10.8-8 10.8z"/><path d="M12.8 9.5l-2.3 3.2h3l-2.3 3.3"/></symbol>
+<symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3v5a5 5 0 0 0 10 0V3M10 13v2.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="19" cy="11" r="2"/></symbol>
+<symbol id="i-lungs" viewBox="0 0 24 24"><path d="M12 3v9M12 9l-3 2M12 9l3 2M8.5 6.5C5.5 7 3 11 3 16c0 2.5 1.5 4 3.5 4S10 18.5 10 16v-6M15.5 6.5c3 .5 5.5 4.5 5.5 9.5 0 2.5-1.5 4-3.5 4S14 18.5 14 16v-6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.6 1.2A3 3 0 0 0 4.5 11 3 3 0 0 0 6 16.5 3 3 0 0 0 12 18zM12 5a3 3 0 0 1 5.6 1.2A3 3 0 0 1 19.5 11 3 3 0 0 1 18 16.5 3 3 0 0 1 12 18zM12 5v15"/></symbol>
+<symbol id="i-bone" viewBox="0 0 24 24"><path d="M7.5 9.5 14.5 16.5M6 4a2.5 2.5 0 0 0-2 4 2.5 2.5 0 0 0 3.5 1.5M18 20a2.5 2.5 0 0 0 2-4 2.5 2.5 0 0 0-3.5-1.5M9.5 7.5A2.5 2.5 0 0 0 8 4M14.5 16.5A2.5 2.5 0 0 0 16 20"/></symbol>
+<symbol id="i-sugar" viewBox="0 0 24 24"><path d="M12 3s-5 5.6-5 9a5 5 0 0 0 10 0c0-3.4-5-9-5-9zM10 13h4M12 11v4"/></symbol>
+<symbol id="i-mask" viewBox="0 0 24 24"><path d="M5 9c2-4 12-4 14 0l-1.5 7c-1 2.5-3 4-5.5 4s-4.5-1.5-5.5-4z"/><path d="M12 4V2M9.5 2h5"/></symbol>
+<symbol id="i-needle" viewBox="0 0 24 24"><path d="M3 21l8-8M11 13l2-2 4 4-2 2zM15 9l3-3M17 4l3 3"/></symbol>
+<symbol id="i-blade" viewBox="0 0 24 24"><path d="M3 21l7-7M10 14c2-4 6-8 11-11-1 5-5 9-9 11z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h4l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.5h.01"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4zM3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="i-heli" viewBox="0 0 24 24"><path d="M3 4h16M11 4v3M5 11a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v1a2 2 0 0 1-2 2H9a4 4 0 0 1-4-3zM18 11h3.5M9 14v3M14 14v3M7 17h9"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.8A8 8 0 1 1 8.5 19z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/></symbol>
+</svg>
+
+<script>
+{
+const ICONS=['flag','lift','pin','person','amb','car','heli','move','hosp','hand','dot','star','warn','phone','q','play','done','tool','blade','air','mask','lungs','heart','defib','ecg','steth','brain','bone','therm','band','tq','needle','syr','pill','tab','amp','vial','drip','bag','drop','sugar','o2','neb','note','clock'];
+const COLS=['grey','green','red','blue','amber','purple'];
+const CATS={event:{name:'Events and milestones',short:'Event',col:'grey',icon:'flag'},action:{name:'Actions and procedures',short:'Action',col:'green',icon:'tool'},given:{name:'Given to patient',short:'Given',col:'red',icon:'syr'}};
+const TYPES={text:'Text',number:'Number',select:'Dropdown',checkbox:'Checkbox',datetime:'Date and time'};
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="i"><use href="#i-${esc(n)}"/></svg>`;
+const $=s=>document.querySelector(s);
+const p2=n=>String(n).padStart(2,'0');
+const hms=t=>{const d=new Date(t);return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dmy=t=>{const d=new Date(t);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const toLocalInput=t=>{const d=new Date(t);return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
+const fromLocalInput=v=>{if(!v)return NaN;const [a,b]=v.split('T');const [y,m,d]=a.split('-').map(Number);const [h,mi,s]=(b||'0:0:0').split(':').map(Number);return new Date(y,m-1,d,h,mi,s||0).getTime()};
+
+const medFields=(units)=>[
+ {id:uid(),label:'Medication',type:'text',required:true,prefill:true},
+ {id:uid(),label:'Dose',type:'number',required:true},
+ {id:uid(),label:'Unit',type:'select',options:units||['mg','mcg','g','mL','units','mmol'],required:true,defFirst:!!units},
+ {id:uid(),label:'Route',type:'select',options:['IV','IO','IM','IN','PO','SC','Neb','ETT'],required:true},
+ {id:uid(),label:'Notes',type:'text',multiline:true}];
+const B=(label,cat,icon,mode,fields)=>({id:uid(),label,cat,icon,col:CATS[cat].col,mode,hidden:false,fields:fields||[]});
+const defaults=()=>[
+ B('Generic event','event','dot','tap'),B('Lift','event','lift','tap'),B('On scene','event','pin','tap'),
+ B('With patient','event','person','tap'),B('Mobile with patient','event','move','tap'),B('Vehicle mobile','event','amb','tap'),
+ B('At hospital','event','hosp','tap'),B('Handover completed','event','hand','tap'),
+ B('Decision to RSI','action','q','tap'),B('RSI commenced','action','play','tap'),B('RSI completed','action','done','tap'),
+ B('Procedure 1','action','tool','form',[{id:uid(),label:'Outcome',type:'select',options:['Successful','Unsuccessful','Abandoned'],required:true},{id:uid(),label:'Notes',type:'text',multiline:true}]),
+ B('Procedure 2','action','tool','form',[{id:uid(),label:'Outcome',type:'select',options:['Successful','Unsuccessful','Abandoned'],required:true},{id:uid(),label:'Notes',type:'text',multiline:true}]),
+ B('Ketamine','given','syr','form',medFields(['mg'])),B('Fentanyl','given','syr','form',medFields(['mcg'])),B('Rocuronium','given','syr','form',medFields(['mg'])),
+ B('TXA','given','amp','form',medFields(['g','mg'])),B('Propofol','given','syr','form',medFields(['mg'])),
+ Object.assign(B('Other medication','given','pill','form',medFields()),{blankName:true}),
+ B('Blood','given','drop','form',[
+  {id:uid(),label:'Product',type:'select',options:['Red cells','Plasma','Lyophilised plasma','Platelets','Whole blood','Cryoprecipitate','Other'],required:true},
+  {id:uid(),label:'Quantity',type:'number',required:true},
+  {id:uid(),label:'Quantity unit',type:'select',options:['units','mL','bags'],required:true,defFirst:true},
+  {id:uid(),label:'Pack or donation number',type:'text'},
+  {id:uid(),label:'Warmed',type:'checkbox'},
+  {id:uid(),label:'Notes',type:'text',multiline:true}])];
+
+const KEY='logEvents.v1';
+let S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function demo(){
+  const btns=defaults();const sid=uid();const t0=Date.now()-38*60000;const ent=[];
+  const by=l=>btns.find(b=>b.label===l);
+  const add=(l,min,vals,extra)=>{const b=by(l);const t=t0+min*60000+Math.round(Math.random()*50000);
+    ent.push(Object.assign({id:uid(),sid,time:t,logged:t,label:b.label,cat:b.cat,icon:b.icon,col:b.col,fields:(b.mode==='form'?b.fields:[]).map((f,i)=>({label:f.label,type:f.type,unit:f.unit||'',options:f.options||[],prefill:!!f.prefill,multiline:!!f.multiline,value:vals?vals[i]??'':''})),fixes:[]},extra||{}))};
+  add('Vehicle mobile',0);add('On scene',9);add('With patient',11);
+  add('Fentanyl',16,['Fentanyl','50','mcg','IV','']);
+  add('Decision to RSI',19);
+  ent.push(Object.assign({},{id:uid(),sid,time:t0+21*60000,logged:t0+24*60000,label:'Free text',cat:'note',icon:'note',col:'blue',fields:[{label:'Note',type:'text',value:'Kit check done'}],fixes:[]}));
+  add('RSI commenced',27);add('RSI completed',29);add('Lift',34);add('Mobile with patient',36);
+  return {v:1,buttons:btns,sessions:[{id:sid,name:'Demo shift (example)',created:t0}],entries:ent,cur:sid,wa:'',seen:false};
+}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.buttons)S=demo();
+if(!S.defV3){S.buttons.forEach(b=>(b.fields||[]).forEach(f=>{if(f.type==='select'&&/unit/i.test(f.label)&&b.label!=='Other medication')f.defFirst=true}));S.defV3=true}
+if(!S.unitsV2){const U={Ketamine:['mg'],Fentanyl:['mcg'],Rocuronium:['mg'],TXA:['g','mg'],Propofol:['mg']};
+  S.buttons.forEach(b=>{const u=U[b.label];const f=b.fields&&b.fields.find(x=>x.label==='Unit'&&x.type==='select');if(u&&f&&f.options.join()==='mg,mcg,g,mL,units,mmol')f.options=[...u]});S.unitsV2=true}
+
+let dl=null;
+try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+try{window.claude?.use?.('ui')}catch(e){}
+
+const sessEntries=sid=>S.entries.filter(e=>e.sid===sid);
+const curSess=()=>S.sessions.find(s=>s.id===S.cur)||S.sessions[0];
+const catShort=e=>e.cat==='note'?'Free text':(CATS[e.cat]?.short||e.cat);
+const fmtVal=f=>{if(f.type==='checkbox')return f.value?'Yes':'No';if(f.type==='datetime')return f.value?`${dmy(f.value)} ${hms(f.value)}`:'';return String(f.value??'')};
+const detailLines=e=>{const L=[];
+  e.fields.forEach(f=>{const v=fmtVal(f);if(v!==''&&!(f.type==='text'&&f.prefill))L.push(`${f.label}: ${v}${f.unit&&f.type==='number'?' '+f.unit:''}`)});
+  if(Math.abs(e.time-e.logged)>=1000&&e.manual)L.push(`Time entered manually. Logged at ${hms(e.logged)}`);
+  (e.fixes||[]).forEach(x=>L.push(`Corrected ${hms(x.at)}: ${x.text}`));
+  if(e.void)L.push(`Removed ${hms(e.void)}`);
+  return L};
+const entryName=e=>{const p=e.fields.find(f=>f.prefill);return p&&p.value?p.value:e.label};
+
+function renderGrid(){
+  const vis=S.buttons.filter(b=>!b.hidden);
+  $('#grid').innerHTML=Object.entries(CATS).map(([k,c])=>{const bs=vis.filter(b=>b.cat===k);if(!bs.length)return'';
+    return `<div class="cat c-${c.col}"><span class="dot">${ic(c.icon)}</span>${esc(c.name)}</div><div class="grid">${bs.map(b=>`<button class="key c-${esc(b.col)}" data-key="${b.id}"><span class="ic">${ic(b.icon)}${b.mode==='form'?`<span class="md" title="Opens a form">${ic('form')}</span>`:''}</span><span class="lb">${esc(b.label)}</span></button>`).join('')}</div>`}).join('');
+}
+function rowHTML(e){const d=detailLines(e).join(' · ');const edited=(e.fixes||[]).length||e.manual;
+  return `<button class="row${e.void?' void':''}" data-entry="${e.id}"><span class="t">${hms(e.time)}</span><span class="ic c-${esc(e.col)}">${ic(e.icon)}</span><span><span class="nm">${esc(entryName(e))}</span>${d?`<span class="dt">${esc(d)}</span>`:''}</span>${edited?'<span class="tag">Edited</span>':'<span></span>'}</button>`}
+function renderRecent(){const es=sessEntries(S.cur).sort((a,b)=>b.time-a.time).slice(0,30);
+  $('#recent').innerHTML=es.length?es.map(rowHTML).join(''):'<div class="empty">Nothing logged in this session yet. Tap a button above.</div>'}
+function renderHead(){const s=curSess();$('#sessName').textContent=s?s.name:'No session'}
+function renderAll(){renderHead();renderGrid();renderRecent();renderReport();renderSessions();renderSetup()}
+
+/* clock */
+const tick=()=>{$('#clock').textContent=hms(Date.now());document.querySelectorAll('[data-live]').forEach(n=>n.textContent=hms(Date.now()))};
+setInterval(tick,1000);tick();
+
+/* tabs */
+let tab='log';
+function go(t){tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t)||b.dataset.tab===t&&b.setAttribute('aria-current','page'));
+  if(t==='report'){$('#repSess').value=S.cur;renderReport()}$('#main').scrollTop=0}
+
+/* toast + undo */
+let undoFn=null,toastT=0;
+let toastEntry=null;
+function toast(msg,undo,eid){toastEntry=eid||null;$('#timeBtn').hidden=!eid;$('#toastTxt').textContent=msg;undoFn=undo||null;$('#undoBtn').hidden=!undo;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{$('#toast').classList.remove('on');undoFn=null},undo?6000:3000)}
+$('#timeBtn').onclick=()=>{$('#toast').classList.remove('on');if(toastEntry)openEdit(toastEntry);setTimeout(()=>{const n=$('#etime');if(n)n.focus()},80)};
+$('#undoBtn').onclick=()=>{if(undoFn){undoFn();undoFn=null}$('#toast').classList.remove('on')};
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}};
+
+function addEntry(e){S.entries.push(e);save();renderRecent();renderReport();renderSessions();
+  toast(`${entryName(e)} ${hms(e.time)}`,()=>{S.entries=S.entries.filter(x=>x.id!==e.id);save();renderRecent();renderReport();renderSessions();toast('Entry undone')},e.id);buzz()}
+function snap(b,vals,time,manual){const now=Date.now();
+  return {id:uid(),sid:S.cur,time:time??now,logged:now,manual:!!manual,label:b.label,cat:b.cat,icon:b.icon,col:b.col,
+    fields:(vals?b.fields:[]).map(f=>({label:f.label,type:f.type,unit:f.unit||'',options:[...(f.options||[])],prefill:!!f.prefill,multiline:!!f.multiline,value:vals[f.id]})),fixes:[]}}
+function ensureSession(){if(!curSess()){const s={id:uid(),name:'Session '+dmy(Date.now()),created:Date.now()};S.sessions.push(s);S.cur=s.id;renderHead()}else S.cur=curSess().id}
+
+/* sheets */
+const scrim=$('#scrim'),sheet=$('#sheet');
+function openSheet(html,col){sheet.className='sheet'+(col?' c-'+col:'');sheet.innerHTML=html;scrim.classList.add('on');const f=sheet.querySelector('[autofocus]');if(f)setTimeout(()=>f.focus(),60)}
+function closeSheet(){scrim.classList.remove('on');sheet.innerHTML=''}
+scrim.addEventListener('click',e=>{if(e.target===scrim)closeSheet()});
+const head=(icon,title,sub)=>`<div class="sh"><span class="ic">${ic(icon)}</span><h3>${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</h3><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>`;
+
+function fieldInput(f,i,val){const id='fv'+i;const lab=`<label for="${id}">${esc(f.label)}${f.required?' <span class="req">*</span>':''}</label>`;
+  const v=val??'';
+  if(f.type==='checkbox')return `<div class="f"><label class="chk"><input type="checkbox" id="${id}" ${v?'checked':''}>${esc(f.label)}</label></div>`;
+  if(f.type==='select'){const O=f.options||[];const fresh=val===undefined||val==='';const pre=fresh?((O.length===1&&f.required)||(f.defFirst&&O.length)?O[0]:''):v;
+    if(O.length<=8){const all=pre&&!O.includes(pre)?[...O,pre]:O;return `<div class="f"><span class="lab" id="${id}l">${esc(f.label)}${f.required?' <span class="req">*</span>':''}</span><input type="hidden" id="${id}" value="${esc(pre)}"><div class="seg" role="radiogroup" aria-labelledby="${id}l">${all.map(o=>`<button type="button" role="radio" data-chip="${id}" data-v="${esc(o)}" aria-pressed="${o===pre}" aria-checked="${o===pre}">${esc(o)}</button>`).join('')}</div></div>`}
+    return `<div class="f">${lab}<select id="${id}"><option value="">Choose</option>${O.map(o=>`<option ${o===pre?'selected':''}>${esc(o)}</option>`).join('')}${pre&&!O.includes(pre)?`<option selected>${esc(pre)}</option>`:''}</select></div>`}
+  if(f.type==='number')return `<div class="f">${lab}<div class="unit"><input type="text" inputmode="decimal" id="${id}" value="${esc(v)}" autocomplete="off">${f.unit?`<span>${esc(f.unit)}</span>`:''}</div></div>`;
+  if(f.type==='datetime')return `<div class="f">${lab}<input type="datetime-local" step="1" id="${id}" value="${v?toLocalInput(v):''}"></div>`;
+  if(f.multiline)return `<div class="f">${lab}<textarea id="${id}">${esc(v)}</textarea></div>`;
+  return `<div class="f">${lab}<input type="text" id="${id}" value="${esc(v)}" autocomplete="off"></div>`}
+function readField(f,i){const n=sheet.querySelector('#fv'+i);if(!n)return'';if(f.type==='checkbox')return n.checked;if(f.type==='datetime')return n.value?fromLocalInput(n.value):'';return n.value.trim()}
+function timeBox(label,t){return `<div class="timebox"><div class="now"><span><span class="lab" style="margin:0">${esc(label)}</span><span class="t" ${t==null?'data-live':''}>${t==null?hms(Date.now()):hms(t)}</span></span><button class="btn" data-act="settime" type="button">${ic('clock')}Change</button></div><div id="tbx" hidden><input type="datetime-local" step="1" id="tval" value="${toLocalInput(t??Date.now())}" aria-label="${esc(label)}"><p class="note">Set the time it actually happened. The time you logged it is kept too.</p></div></div>`}
+
+let formCtx=null;
+function openForm(b){const given=b.cat==='given';
+  const body=b.fields.map((f,i)=>fieldInput(f,i,f.prefill&&!b.blankName?b.label:'')).join('');
+  openSheet(`${head(b.icon,b.label,CATS[b.cat].short+(given?' · record only what was actually given':''))}<form class="sb" id="ff" novalidate>${timeBox(given?'Actual time given':'Time',null)}${body}<p class="note" id="ferr" role="alert"></p></form><div class="sf"><button class="btn" data-act="close">Cancel</button><button class="btn go" data-act="fsave" id="fsave">${given?'Confirm given':'Save entry'}</button></div>`,b.col);
+  formCtx={b,manual:false};updConfirm();
+  sheet.querySelector('#ff').addEventListener('input',updConfirm);sheet.querySelector('#ff').addEventListener('submit',e=>e.preventDefault())}
+function updConfirm(){if(!formCtx)return;const {b}=formCtx;if(b.cat!=='given')return;const vals=b.fields.map((f,i)=>readField(f,i));
+  const nm=vals[b.fields.findIndex(f=>f.prefill)]||'';const dose=b.fields.map((f,i)=>f.type==='number'||/unit|route|product/i.test(f.label)?vals[i]:'').filter(Boolean).join(' ');
+  $('#fsave').textContent=dose?`Confirm given: ${[nm,dose].filter(Boolean).join(' ')}`:'Confirm given'}
+function saveForm(){const {b}=formCtx;const vals={};const miss=[];
+  b.fields.forEach((f,i)=>{const v=readField(f,i);if(f.required&&(v===''||v===false||v===undefined))miss.push(f.label);
+    if(f.type==='number'&&v!==''&&!/^-?\d+([.,]\d+)?$/.test(v))miss.push(f.label+' (number)');vals[f.id]=v});
+  if(miss.length){$('#ferr').textContent='Fill in: '+miss.join(', ');$('#ferr').style.color='light-dark(#b00020,#ff8a95)';return}
+  let t=null;if(formCtx.manual){t=fromLocalInput($('#tval').value);if(isNaN(t)){$('#ferr').textContent='Check the time';return}}
+  ensureSession();const e=snap(b,vals,t,formCtx.manual);closeSheet();formCtx=null;addEntry(e)}
+
+function openFree(){openSheet(`${head('note','Free text note','Anything without a preset button')}<form class="sb" id="ff" novalidate>${timeBox('Time',null)}<div class="f"><label for="fv0">Note <span class="req">*</span></label><textarea id="fv0" autofocus></textarea></div><p class="note" id="ferr" role="alert"></p></form><div class="sf"><button class="btn" data-act="close">Cancel</button><button class="btn go" data-act="freesave">Save note</button></div>`,'blue');
+  formCtx={b:{label:'Free text',cat:'note',icon:'note',col:'blue',fields:[{id:'n',label:'Note',type:'text',multiline:true,required:true}]},manual:false}}
+
+/* edit existing entry */
+let editId=null;
+function openEdit(id){const e=S.entries.find(x=>x.id===id);if(!e)return;editId=id;
+  const hist=detailLines(e).filter(l=>/^(Corrected|Time entered|Removed)/.test(l));
+  openSheet(`${head(e.icon,entryName(e),`${catShort(e)} · logged ${dmy(e.logged)} ${hms(e.logged)}`)}<form class="sb" id="ef" novalidate>
+  <div class="f"><label for="etime">Time it happened</label><input type="datetime-local" step="1" id="etime" value="${toLocalInput(e.time)}"><div class="seg" style="margin-top:8px">${[-10,-5,-1,1].map(m=>`<button type="button" data-nudge="${m}">${m>0?'+':'−'}${Math.abs(m)} min</button>`).join('')}</div></div>
+  ${e.fields.map((f,i)=>fieldInput(f,i,f.value)).join('')}
+  ${hist.length?`<div class="warnbox">${hist.map(esc).join('<br>')}</div>`:''}
+  <p class="note">Changes are added as corrections. The original logged time is kept.</p><p class="note" id="ferr" role="alert"></p></form>
+  <div class="sf">${e.void?'<button class="btn" data-act="restore">Restore</button>':'<button class="btn dang" data-act="void">Remove</button>'}<button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="esave">Save changes</button></div>`,e.col)}
+function saveEdit(){const e=S.entries.find(x=>x.id===editId);if(!e)return;const ch=[];
+  const nt=fromLocalInput($('#etime').value);if(!isNaN(nt)&&Math.abs(nt-e.time)>=1000){ch.push(`time ${hms(e.time)} → ${hms(nt)}`);e.time=nt}
+  e.fields.forEach((f,i)=>{const v=readField(f,i);const old=fmtVal(f);const nf={...f,value:v};const nw=fmtVal(nf);if(old!==nw){ch.push(`${f.label} "${old}" → "${nw}"`);f.value=v}});
+  if(ch.length)e.fixes=[...(e.fixes||[]),{at:Date.now(),text:ch.join('; ')}];
+  save();closeSheet();renderRecent();renderReport();toast(ch.length?'Correction saved':'No changes')}
+
+/* report */
+function reportRows(sid){return sessEntries(sid).sort((a,b)=>a.time-b.time||a.logged-b.logged)}
+function renderReport(){const sel=$('#repSess');const keep=sel.value||S.cur;
+  sel.innerHTML=[...S.sessions].sort((a,b)=>b.created-a.created).map(s=>`<option value="${s.id}">${esc(s.name)} (${sessEntries(s.id).length})</option>`).join('');sel.value=S.sessions.some(s=>s.id===keep)?keep:S.cur;
+  const s=S.sessions.find(x=>x.id===sel.value);if(!s){$('#rep').innerHTML='<div class="empty">No sessions yet.</div>';return}
+  const rs=reportRows(s.id);updSend();
+  $('#rep').innerHTML=`<h4>${esc(s.name)}</h4><p>Started ${dmy(s.created)} ${hms(s.created)} · ${rs.length} entries</p>${rs.length?`<table class="stack"><thead><tr><th>Time</th><th>Category</th><th>Entry</th><th>Details</th></tr></thead><tbody>${rs.map(e=>`<tr><td class="t${e.void?' void':''}">${hms(e.time)}</td><td>${esc(catShort(e))}</td><td class="${e.void?'void':''}">${esc(entryName(e))}</td><td class="d">${esc(detailLines(e).join('\n'))}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No entries in this session.</div>'}`}
+$('#repSess').addEventListener('change',renderReport);
+
+/* docx */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder();const parts=[],cent=[];let off=0;const d=new Date();
+  const dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for(const [name,str] of files){const nm=enc.encode(name),data=enc.encode(str),crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,data);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cent.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+data.length}
+  const csz=cent.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+  const all=[...parts,...cent,new Uint8Array(e.buffer)];const out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}return out}
+const x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+const run=(t,o={})=>{const rp=`<w:rPr>${o.b?'<w:b/>':''}${o.strike?'<w:strike/>':''}${o.sz?`<w:sz w:val="${o.sz}"/>`:''}${o.col?`<w:color w:val="${o.col}"/>`:''}</w:rPr>`;
+  return String(t).split('\n').map((ln,i)=>`${i?'<w:r><w:br/></w:r>':''}<w:r>${rp}<w:t xml:space="preserve">${x(ln)}</w:t></w:r>`).join('')};
+const para=(t,o={})=>`<w:p><w:pPr><w:spacing w:after="${o.after??80}"/></w:pPr>${run(t,o)}</w:p>`;
+const W=[1250,1450,2500,4438];
+const cell=(t,i,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${W[i]}" w:type="dxa"/>${o.head?'<w:shd w:val="clear" w:color="auto" w:fill="E7E9ED"/>':''}</w:tcPr>${para(t,{...o,after:0})}</w:tc>`;
+function buildDocx(sid){const s=S.sessions.find(z=>z.id===sid);const rs=reportRows(sid);
+  const bd=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="9AA1AC"/>`).join('');
+  const rows=rs.map(e=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(hms(e.time),0,{strike:e.void})}${cell(catShort(e),1)}${cell(entryName(e),2,{b:true,strike:e.void})}${cell(detailLines(e).join('\n'),3)}</w:tr>`).join('');
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+${para('Log Events report',{b:true,sz:36,after:60})}${para(s.name,{b:true,sz:26})}${para(`Started ${dmy(s.created)} ${hms(s.created)} · Exported ${dmy(Date.now())} ${hms(Date.now())} · ${rs.length} entries, oldest first`,{sz:20,col:'4A525E'})}
+${para('',{after:120})}
+<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>
+<w:tr><w:trPr><w:tblHeader/></w:trPr>${['Time','Category','Entry','Details'].map((h,i)=>cell(h,i,{b:true,head:true})).join('')}</w:tr>${rows}</w:tbl>
+${para('',{})}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zip([
+   ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
+   ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+   ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+   ['word/document.xml',doc],['word/styles.xml',styles]])}
+const DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const fname=sid=>{const s=S.sessions.find(z=>z.id===sid);return ('Log '+(s?s.name:'session')).replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').slice(0,60)+'.docx'};
+async function downloadDocx(){const sid=$('#repSess').value;const data=buildDocx(sid);const name=fname(sid);const note=$('#dlNote');
+  if(dl){try{await dl.save({filename:name,data:new Blob([data],{type:DOCX})});note.textContent=`Saved ${name}. Attach it from your Downloads folder.`;return}catch(e){note.textContent='Download was cancelled or blocked.';return}}
+  try{const u=URL.createObjectURL(new Blob([data],{type:DOCX}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);note.textContent=`Downloaded ${name}. Attach it from your Downloads folder.`}catch(e){note.textContent='This browser blocked the download.'}}
+async function shareDocx(){const sid=$('#repSess').value;const f=new File([buildDocx(sid)],fname(sid),{type:DOCX});
+  try{await navigator.share({files:[f],title:fname(sid)});$('#dlNote').textContent='Share menu closed. If you picked WhatsApp, check the chat: the file is only sent when you press send there.'}catch(e){if(e.name!=='AbortError')$('#dlNote').textContent='Sharing is not available here. Use Download Word instead.'}}
+
+/* whatsapp */
+function waText(sid){const s=S.sessions.find(z=>z.id===sid);const rs=reportRows(sid).filter(e=>!e.void);
+  return `${s.name}\n${dmy(s.created)}\n\n${rs.map(e=>`${hms(e.time)} ${e.cat==='note'?'Note (see report)':entryName(e)}`).join('\n')}\n\nSummary only. Full record kept separately.`}
+const waDigits=raw=>{let n=String(raw||'').trim();const plus=n.startsWith('+');n=n.replace(/[^\d]/g,'');if(!n)return'';if(plus)return n;if(n.startsWith('00'))return n.slice(2);if(n.startsWith('0'))return (S.cc||'44')+n.slice(1);return n};
+let sumSid=null;const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function updSend(){const sid=$('#repSess').value;const s=S.sessions.find(z=>z.id===sid);if(!s)return;
+  if(sumSid!==sid){$('#sumT').value=waText(sid);sumSid=sid}
+  const txt=$('#sumT').value;const n=waDigits(S.wa);const em=(S.em||'').trim();
+  $('#waBtn').href=n?`https://wa.me/${n}?text=${encodeURIComponent(txt)}`:'#';
+  $('#emBtn').href=em?`mailto:${em.replace(/[^\w.+@-]/g,'')}?subject=${encodeURIComponent('Log Events: '+s.name)}&body=${encodeURIComponent(txt)}`:'#';
+  $('#sendTo').textContent=[n?`WhatsApp to +${n}`:'WhatsApp number not set',em?`email to ${em}`:'email not set'].join(' · ')+'. Change them in Setup.'}
+function openContacts(which){openSheet(`${head(which==='wa'?'chat':'mail',which==='wa'?'WhatsApp number':'Email address','Saved on this phone for next time')}<div class="sb">
+  ${which==='wa'?`<div class="f"><label for="cIn">Number</label><input type="tel" id="cIn" inputmode="tel" placeholder="07700 900123" value="${esc(S.wa||'')}" autofocus><p class="note">A number starting with 0 is treated as UK (+44).</p></div>`:`<div class="f"><label for="cIn">Email address</label><input type="email" id="cIn" inputmode="email" placeholder="name@example.com" value="${esc(S.em||'')}" autofocus></div>`}
+  </div><div class="sf"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="csave" data-w="${which}">Save</button></div>`)}
+$('#sumT').addEventListener('input',updSend);
+$('#waBtn').addEventListener('click',e=>{if(!waDigits(S.wa)){e.preventDefault();openContacts('wa')}else $('#dlNote').textContent='WhatsApp opened with the summary. Press send there.'});
+$('#emBtn').addEventListener('click',e=>{if(!(S.em||'').trim()){e.preventDefault();openContacts('em')}else{$('#dlNote').textContent='Opening your email app… If nothing opened, tap Copy summary text and paste it into an email.';if(!inFrame){e.preventDefault();location.href=$('#emBtn').href}}});
+$('#emNum').value=S.em||'';$('#emNum').addEventListener('change',e=>{S.em=e.target.value.trim();save();updSend()});
+$('#waNum').value=S.wa||'';$('#waNum').addEventListener('change',e=>{S.wa=e.target.value.trim();save();updSend()});
+
+/* sessions */
+function renderSessions(){$('#sessList').innerHTML=[...S.sessions].sort((a,b)=>b.created-a.created).map(s=>`<div class="srow"><span class="ic c-${s.id===S.cur?'green':'grey'}">${ic(s.id===S.cur?'done':'folder')}</span><button class="nm" data-sess="${s.id}"><b>${esc(s.name)}</b><span>${dmy(s.created)} ${hms(s.created)} · ${sessEntries(s.id).length} entries${s.id===S.cur?' · current':''}</span></button><button class="x" data-rename="${s.id}" aria-label="Rename">${ic('note')}</button><button class="x" data-sdel="${s.id}" aria-label="Delete session">${ic('trash')}</button><span></span></div>`).join('')||'<div class="empty">No sessions.</div>'}
+function openNewSess(rename){const s=rename&&S.sessions.find(z=>z.id===rename);const d=new Date();
+  const def=s?s.name:`Shift ${d.getDate()} ${MON[d.getMonth()]} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  openSheet(`${head('folder',s?'Rename session':'Start new session',s?'':'New entries go into this session')}<div class="sb"><div class="f"><label for="snm">Session name</label><input type="text" id="snm" value="${esc(def)}" autofocus></div></div><div class="sf"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="${s?'srename':'screate'}" data-id="${s?s.id:''}">${s?'Save':'Start session'}</button></div>`)}
+
+/* setup */
+function renderSetup(){$('#setupList').innerHTML=S.buttons.map((b,i)=>`<div class="srow${b.hidden?' hid':''}"><span class="ic c-${esc(b.col)}">${ic(b.icon)}</span><button class="nm" data-edit="${b.id}"><b>${esc(b.label)}</b><span>${CATS[b.cat].short} · ${b.mode==='form'?`form, ${b.fields.length} field${b.fields.length===1?'':'s'}`:'one tap'}${b.hidden?' · hidden':''}</span></button><button class="x" data-hide="${b.id}" aria-label="${b.hidden?'Show':'Hide'} ${esc(b.label)}">${ic(b.hidden?'eyeoff':'eye')}</button><button class="x" data-mv="${b.id}" data-d="-1" aria-label="Move up" ${i?'':'disabled'}>${ic('up')}</button><button class="x" data-mv="${b.id}" data-d="1" aria-label="Move down" ${i<S.buttons.length-1?'':'disabled'}>${ic('dn')}</button></div>`).join('')}
+let draft=null,delArm=false;
+function openEditor(id){const b=id?S.buttons.find(z=>z.id===id):null;draft=b?JSON.parse(JSON.stringify(b)):B('New button','action','tool','tap');draft._new=!b;delArm=false;drawEditor()}
+function drawEditor(){const d=draft;const sc=document.querySelector('#sheet .sb')?.scrollTop||0;
+  openSheet(`${head(d.icon,d._new?'Add button':'Edit button',d.label)}<div class="sb">
+  <div class="f"><label for="bl">Label</label><input type="text" id="bl" value="${esc(d.label)}"></div>
+  <div class="f"><span class="lab">Category</span><div class="seg">${Object.entries(CATS).map(([k,c])=>`<button type="button" data-bcat="${k}" aria-pressed="${d.cat===k}">${esc(c.short)}</button>`).join('')}</div></div>
+  <div class="f"><span class="lab">Colour</span><div class="sw">${COLS.map(c=>`<button type="button" class="c-${c}" data-bcol="${c}" aria-pressed="${d.col===c}" aria-label="${c}"></button>`).join('')}</div></div>
+  <div class="f"><span class="lab">Icon</span><div class="icons">${ICONS.map(n=>`<button type="button" data-bicon="${n}" aria-pressed="${d.icon===n}" aria-label="${n}">${ic(n)}</button>`).join('')}</div></div>
+  <div class="f"><span class="lab">When tapped</span><div class="seg"><button type="button" data-bmode="tap" aria-pressed="${d.mode==='tap'}">Log in one tap</button><button type="button" data-bmode="form" aria-pressed="${d.mode==='form'}">Open a form</button></div></div>
+  ${d.mode==='form'?`<div class="sec" style="margin-left:0">Form fields</div><p class="note" style="margin:-4px 0 10px">Every form also has a time at the top that can be changed.</p>
+  ${d.fields.map((f,i)=>`<div class="fld" data-fi="${i}"><div class="two"><div><span class="lab">Field name</span><input type="text" data-fp="label" value="${esc(f.label)}" aria-label="Field name"></div><div><span class="lab">Type</span><select data-fp="type" aria-label="Field type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${f.type===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
+  ${f.type==='select'?`<div style="margin-top:8px"><span class="lab">Options (tap × to remove one you never use)</span><div class="chips">${(f.options||[]).map((o,oi)=>`<span class="chip">${oi===0&&f.defFirst?'★ ':''}${esc(o)}${oi?`<button type="button" data-optfirst="${oi}" aria-label="Move ${esc(o)} to the front">${ic('up')}</button>`:''}<button type="button" data-optdel="${oi}" aria-label="Remove ${esc(o)}">${ic('x')}</button></span>`).join('')||'<span class="note">No options yet</span>'}</div><div class="unit" style="margin-top:6px"><input type="text" class="optin" placeholder="Add an option, e.g. mcg" aria-label="New option"><button type="button" class="btn" data-optadd>Add</button></div></div>`:''}
+  ${f.type==='number'?`<div style="margin-top:8px"><span class="lab">Unit shown after the number</span><input type="text" data-fp="unit" value="${esc(f.unit||'')}" placeholder="for example mL" aria-label="Unit"></div>`:''}
+  <label class="chk"><input type="checkbox" data-fp="required" ${f.required?'checked':''}>Required</label>
+  ${f.type==='select'?`<label class="chk"><input type="checkbox" data-fp="defFirst" ${f.defFirst?'checked':''}>Pre-select the first option (move your usual one to the front)</label>`:''}
+  ${f.type==='text'?`<label class="chk"><input type="checkbox" data-fp="prefill" ${f.prefill?'checked':''}>Fill with the button name (and use it as the entry name)</label><label class="chk"><input type="checkbox" data-fp="multiline" ${f.multiline?'checked':''}>Several lines</label>`:''}
+  <div class="acts"><button type="button" class="btn" data-fmv="-1" ${i?'':'disabled'}>Up</button><button type="button" class="btn" data-fmv="1" ${i<d.fields.length-1?'':'disabled'}>Down</button><button type="button" class="btn dang" data-fdel>Remove</button></div></div>`).join('')}
+  <button type="button" class="btn" data-act="addfield" style="width:100%">${ic('plus')}Add field</button>`:''}
+  </div><div class="sf">${d._new?'':`<button class="btn dang" data-act="bdel">${delArm?'Tap again to delete':'Delete'}</button><button class="btn" data-act="bdup">Duplicate</button>`}<button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="bsave">Save</button></div>`,d.col);
+  sheet.querySelector('.sb').scrollTop=sc;
+  sheet.querySelectorAll('.optin').forEach(n=>n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n.nextElementSibling.click()}}));
+  $('#bl').addEventListener('input',e=>{d.label=e.target.value});
+  sheet.querySelectorAll('.fld [data-fp]').forEach(n=>{const ev=n.tagName==='SELECT'||n.type==='checkbox'?'change':'input';n.addEventListener(ev,()=>{const f=d.fields[+n.closest('.fld').dataset.fi];const k=n.dataset.fp;
+    if(n.type==='checkbox')f[k]=n.checked;else if(k==='options')f.options=n.value.split('\n').map(s=>s.trim()).filter(Boolean);else f[k]=n.value;if(k==='type')drawEditor()})})}
+function saveEditor(){const d=draft;d.label=d.label.trim();if(!d.label){$('#bl').focus();return}
+  if(d.mode==='form'&&!d.fields.length){toast('Add at least one field, or choose one tap');return}
+  d.fields=d.fields.map(f=>({...f,label:(f.label||'').trim()||'Field'}));const isNew=d._new;delete d._new;
+  if(isNew)S.buttons.push(d);else S.buttons=S.buttons.map(b=>b.id===d.id?d:b);save();closeSheet();renderGrid();renderSetup();toast(isNew?'Button added':'Button saved')}
+
+
+/* events */
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,a');if(!t)return;const a=t.dataset;
+  if(a.tab){go(a.tab);return}
+  if(a.key){const b=S.buttons.find(z=>z.id===a.key);if(!b)return;if(b.mode==='form'){openForm(b);return}
+    ensureSession();t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');addEntry(snap(b,null,null,false));return}
+  if(a.entry){openEdit(a.entry);return}
+  if(a.chip){const inp=document.getElementById(a.chip);const on=inp.value===a.v;inp.value=on?'':a.v;t.parentElement.querySelectorAll('button').forEach(b=>{const s=b===t&&!on;b.setAttribute('aria-pressed',s);b.setAttribute('aria-checked',s)});inp.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(a.nudge){const n=$('#etime');const v=fromLocalInput(n.value);if(!isNaN(v))n.value=toLocalInput(v+(+a.nudge)*60000);return}
+  if(a.sess){S.cur=a.sess;save();renderAll();toast('Switched session');go('log');return}
+  if(a.rename){openNewSess(a.rename);return}
+  if(a.sdel){const s=S.sessions.find(z=>z.id===a.sdel);if(!s)return;const n=sessEntries(s.id).length;
+    openSheet(`${head('trash','Delete this session?',s.name)}<div class="sb"><p>${n} entr${n===1?'y':'ies'} in this session will be deleted from this phone. This can't be undone, so download the Word report first if you need it.</p></div><div class="sf"><button class="btn" data-act="close">Cancel</button><button class="btn dang" data-act="dosdel" data-id="${s.id}">Delete session</button></div>`);return}
+  if(a.edit){openEditor(a.edit);return}
+  if(a.hide){const b=S.buttons.find(z=>z.id===a.hide);b.hidden=!b.hidden;save();renderGrid();renderSetup();return}
+  if(a.mv){const i=S.buttons.findIndex(z=>z.id===a.mv),j=i+(+a.d);if(j<0||j>=S.buttons.length)return;[S.buttons[i],S.buttons[j]]=[S.buttons[j],S.buttons[i]];save();renderGrid();renderSetup();return}
+  if(draft&&a.bcat){draft.cat=a.bcat;draft.col=CATS[a.bcat].col;drawEditor();return}
+  if(draft&&a.bcol){draft.col=a.bcol;drawEditor();return}
+  if(draft&&a.bicon){draft.icon=a.bicon;drawEditor();return}
+  if(draft&&a.bmode){draft.mode=a.bmode;drawEditor();return}
+  if(draft&&a.fmv!==undefined){const i=+t.closest('.fld').dataset.fi,j=i+(+a.fmv);const F=draft.fields;[F[i],F[j]]=[F[j],F[i]];drawEditor();return}
+  if(draft&&a.optdel!==undefined){const f=draft.fields[+t.closest('.fld').dataset.fi];f.options.splice(+a.optdel,1);drawEditor();return}
+  if(draft&&a.optfirst!==undefined){const f=draft.fields[+t.closest('.fld').dataset.fi];const [o]=f.options.splice(+a.optfirst,1);f.options.unshift(o);drawEditor();return}
+  if(draft&&'optadd' in a){const fd=t.closest('.fld');const f=draft.fields[+fd.dataset.fi];const v=fd.querySelector('.optin').value.trim();if(v&&!(f.options||[]).includes(v)){f.options=[...(f.options||[]),v]}drawEditor();return}
+  if(draft&&'fdel' in a){draft.fields.splice(+t.closest('.fld').dataset.fi,1);drawEditor();return}
+  switch(a.act){
+   case 'close':closeSheet();formCtx=null;draft=null;break;
+   case 'free':openFree();break;
+   case 'settime':{const bx=$('#tbx');bx.hidden=false;t.hidden=true;const lv=sheet.querySelector('[data-live]');if(lv){lv.removeAttribute('data-live');lv.textContent='Set below'}if(formCtx)formCtx.manual=true;const tv=$('#tval');const sh=()=>{const v=fromLocalInput(tv.value);if(lv&&!isNaN(v))lv.textContent=hms(v)};tv.addEventListener('input',sh);sh();tv.focus();break}
+   case 'fsave':saveForm();break;
+   case 'freesave':{const v=$('#fv0').value;if(!v.trim()){$('#ferr').textContent='Write a note first';return}let tm=null;if(formCtx.manual){tm=fromLocalInput($('#tval').value)}ensureSession();const e=snap(formCtx.b,{n:v},isNaN(tm)?null:tm,formCtx.manual);closeSheet();formCtx=null;addEntry(e);break}
+   case 'esave':saveEdit();break;
+   case 'void':{const e=S.entries.find(z=>z.id===editId);e.void=Date.now();save();closeSheet();renderRecent();renderReport();toast('Entry removed. It stays in the report, struck through.',()=>{delete e.void;save();renderRecent();renderReport()});break}
+   case 'restore':{const e=S.entries.find(z=>z.id===editId);e.fixes=[...(e.fixes||[]),{at:Date.now(),text:`restored after removal at ${hms(e.void)}`}];delete e.void;save();closeSheet();renderRecent();renderReport();break}
+   case 'docx':downloadDocx();break;
+   case 'sharedocx':shareDocx();break;
+   case 'copysum':{const v=$('#sumT').value;const ok=()=>{$('#dlNote').textContent='Summary copied. Paste it into WhatsApp or an email.'};try{navigator.clipboard.writeText(v).then(ok,()=>{$('#sumT').closest('details').open=true;$('#sumT').select();document.execCommand('copy');ok()})}catch(e){}break}
+   case 'csave':{const v=$('#cIn').value.trim();if(a.w==='wa'){S.wa=v;$('#waNum').value=v}else{S.em=v;$('#emNum').value=v}save();closeSheet();updSend();toast('Saved. Tap the button again to open it.');break}
+   case 'copywa':{const v=$('#waT').value;const ok=()=>{$('#waRes').textContent='Copied. Paste it into WhatsApp or email.'};try{navigator.clipboard.writeText(v).then(ok,()=>{$('#waT').select();document.execCommand('copy');ok()})}catch(e){$('#waT').select();try{document.execCommand('copy');ok()}catch(_){}}break}
+   case 'newsess':openNewSess();break;
+   case 'screate':{const n=$('#snm').value.trim()||'Session';const s={id:uid(),name:n,created:Date.now()};S.sessions.push(s);S.cur=s.id;save();closeSheet();renderAll();go('log');toast('New session started');break}
+   case 'srename':{const s=S.sessions.find(z=>z.id===a.id);s.name=$('#snm').value.trim()||s.name;save();closeSheet();renderAll();break}
+   case 'addbtn':openEditor(null);break;
+   case 'addfield':draft.fields.push({id:uid(),label:'New field',type:'text',required:false});drawEditor();break;
+   case 'bsave':saveEditor();break;
+   case 'bdup':{const c=JSON.parse(JSON.stringify(draft));delete c._new;c.id=uid();c.label=c.label+' copy';c.fields.forEach(f=>f.id=uid());const i=S.buttons.findIndex(b=>b.id===draft.id);S.buttons.splice(i+1,0,c);save();closeSheet();draft=null;renderGrid();renderSetup();toast('Button duplicated');break}
+   case 'bdel':if(!delArm){delArm=true;drawEditor();break}S.buttons=S.buttons.filter(b=>b.id!==draft.id);save();closeSheet();draft=null;renderGrid();renderSetup();toast('Button deleted. Past entries are unchanged.');break;
+   case 'resetbtns':openSheet(`${head('sliders','Restore default buttons?','')}<div class="sb"><p>Your custom buttons are replaced by the default set. Logged entries are not changed.</p></div><div class="sf"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="doreset">Restore defaults</button></div>`);break;
+   case 'doreset':S.buttons=defaults();save();closeSheet();renderGrid();renderSetup();toast('Default buttons restored');break;
+   case 'wipe':openSheet(`${head('x','Delete all sessions?','This cannot be undone')}<div class="sb"><p>Every session and entry on this phone is deleted. Buttons and settings stay.</p></div><div class="sf"><button class="btn" data-act="close">Cancel</button><button class="btn dang" data-act="dowipe">Delete everything</button></div>`);break;
+   case 'dowipe':{S.entries=[];const s={id:uid(),name:'Session '+dmy(Date.now()),created:Date.now()};S.sessions=[s];S.cur=s.id;save();closeSheet();renderAll();toast('All sessions deleted');break}
+   case 'dosdel':{const id=a.id;S.entries=S.entries.filter(e=>e.sid!==id);S.sessions=S.sessions.filter(s=>s.id!==id);
+     if(S.cur===id){const nx=[...S.sessions].sort((x,y)=>y.created-x.created)[0];if(nx)S.cur=nx.id;else{const s={id:uid(),name:'Session '+dmy(Date.now()),created:Date.now()};S.sessions.push(s);S.cur=s.id}}
+     save();closeSheet();sumSid=null;renderAll();toast('Session deleted');break}
+   case 'seen':S.seen=true;save();closeSheet();break;
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scrim.classList.contains('on')&&S.seen)closeSheet()});
+$('#sessBtn').addEventListener('click',()=>go('sessions'));
+
+renderAll();save();
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+}
+</script>
+</body>
+</html>
